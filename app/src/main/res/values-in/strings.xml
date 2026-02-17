@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">WakeSense</string>
+    <string name="app_tagline">Kecerdasan di setiap angkatan dan ketukan</string>
+    <string name="master_switch">Saklar Utama</string>
+    <string name="master_switch_desc">Aktifkan mesin latar belakang</string>
+    <string name="gesture_sensitivity">Sensitivitas Gestur</string>
+    <string name="sensor_analytics">Analisis Sensor</string>
+    <string name="request_accessibility">Minta Aksesibilitas</string>
+    <string name="disable_battery_optim">Matikan Pembatasan Baterai</string>
+    <string name="grant_overlay">Berikan Izin Hamparan</string>
+    <string name="made_by">Developed by Irgi F</string>
+    <string name="accessibility_description">Digunakan untuk melakukan kunci layar melalui gerakan ketuk dua kali.</string>
+    
+    <string name="settings_title">Sensitivitas</string>
+    <string name="tap_threshold">Ambang Batas Ketukan</string>
+    <string name="sensitivity_hint">Nilai lebih rendah meningkatkan sensitivitas. Rekomendasi: 0.6g - 1.2g</string>
+    
+    <string name="dashboard_title">Dasbor</string>
+    <string name="accel_ready">Akselerometer: Siap</string>
+    <string name="prox_ready">Proksimitas: Siap</string>
+    <string name="light_ready">Cahaya Internal: Siap</string>
+    
+    <string name="notif_title">Status WakeSense</string>
+    <string name="notif_active">AKTIF - Memantau Sensor</string>
+    <string name="notif_inactive">TIDAK AKTIF - Mode Siaga</string>
+</resources>

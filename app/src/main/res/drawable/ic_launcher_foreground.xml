@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <group
+        android:translateX="54"
+        android:translateY="54"
+        android:scaleX="0.75"
+        android:scaleY="0.75">
+        
+        <!-- Premium Phone Frame -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-18,-32 L18,-32 C20.2,-32 22,-30.2 22,-28 L22,28 C22,30.2 20.2,32 18,32 L-18,32 C-20.2,32 -22,30.2 -22,28 L-22,-28 C-22,-30.2 -20.2,-32 -18,-32 Z" />
+        
+        <!-- Screen Area (Dark) -->
+        <path
+            android:fillColor="#0F1115"
+            android:pathData="M-19,-28 L19,-28 L19,26 L-19,26 Z" />
+
+        <!-- Sensor "Wake" Ripple (Symbolizing Detection) -->
+        <path
+            android:fillColor="#47A1FF"
+            android:pathData="M0,-3 C1.66,-3 3,-1.66 3,0 C3,1.66 1.66,3 0,3 C-1.66,3 -3,1.66 -3,0 C-3,-1.66 -1.66,-3 0,-3 Z" />
+        
+        <path
+            android:fillColor="#47A1FF"
+            android:alpha="0.4"
+            android:pathData="M0,-8 C4.42,-8 8,-4.42 8,0 C8,4.42 4.42,8 0,8 C-4.42,8 -8,4.42 -8,0 C-8,-4.42 -4.42,-8 0,-8 Z M0,-6 C-3.31,-6 -6,-3.31 -6,0 C-6,3.31 -3.31,6 0,6 C3.31,6 6,3.31 6,0 C6,-3.31 3.31,-6 0,-6 Z" />
+
+        <!-- Upward Motion Indicator (Lift to Wake) -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-5,16 L0,11 L5,16 L4,17 L0,13 L-4,17 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-5,21 L0,16 L5,21 L4,22 L0,18 L-4,22 Z" />
+
+        <!-- Proximity/Light Sensor Slot -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-4,-30 L4,-30 L4,-29 L-4,-29 Z" />
+
+    </group>
+
+</vector>

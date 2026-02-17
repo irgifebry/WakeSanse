@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.example.wakesense.app-mergeDebugResources-40:/layout/activity_main.xml",
+        "source": "com.example.wakesense.app-main-43:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.wakesense.app-mergeDebugResources-40:/layout/activity_sensor_dashboard.xml",
+        "source": "com.example.wakesense.app-main-43:/layout/activity_sensor_dashboard.xml"
+    },
+    {
+        "merged": "com.example.wakesense.app-mergeDebugResources-40:/layout/activity_settings.xml",
+        "source": "com.example.wakesense.app-main-43:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.example.wakesense.app-mergeDebugResources-40:/layout/notification_custom.xml",
+        "source": "com.example.wakesense.app-main-43:/layout/notification_custom.xml"
+    }
+]

@@ -1,0 +1,173 @@
+package com.example.wakesense.service
+
+import android.app.*
+import android.content.*
+import android.hardware.*
+import android.os.*
+import android.widget.RemoteViews
+import androidx.core.app.NotificationCompat
+import com.example.wakesense.MainActivity
+import com.example.wakesense.R
+import com.example.wakesense.util.PreferencesManager
+import com.example.wakesense.ui.WakeActivity
+
+class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSharedPreferenceChangeListener {
+
+    private lateinit var sensorManager: SensorManager
+    private lateinit var powerManager: PowerManager
+    private lateinit var notificationManager: NotificationManager
+    private lateinit var gestureValidator: GestureValidator
+    private lateinit var prefs: PreferencesManager
+    private var wakeLock: PowerManager.WakeLock? = null
+    
+    private var isMonitoring = false
+    private var lastWakeRequestTime = 0L
+
+    companion object {
+        const val CHANNEL_ID = "WakeSenseChannel"
+        const val NOTIF_ID = 1001
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
+        powerManager = getSystemService(POWER_SERVICE) as PowerManager
+        notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        prefs = PreferencesManager(this)
+        gestureValidator = GestureValidator { handleTrigger(it) }
+        
+        isMonitoring = prefs.isServiceEnabled()
+        gestureValidator.tapThreshold = prefs.accelSensitivity
+
+        setupNotification()
+        if (isMonitoring) startMonitoring()
+        prefs.registerListener(this)
+    }
+
+    private fun handleTrigger(trigger: String) {
+        if (!isMonitoring) return
+        val isScreenOn = powerManager.isInteractive
+        val now = System.currentTimeMillis()
+        
+        when (trigger) {
+            "LIFT_TO_WAKE", "SUDDEN_MOVE_WAKE", "FLIP_GESTURE" -> if (!isScreenOn) wakeScreen()
+            "DOUBLE_TAP" -> {
+                if (isScreenOn) {
+                    if (now - lastWakeRequestTime > 2000) lockScreen()
+                } else wakeScreen()
+            }
+            "ZONE_OFF_TRIGGER" -> if (isScreenOn && now - lastWakeRequestTime > 3000) lockScreen()
+        }
+    }
+
+    private fun lockScreen() {
+        startService(Intent(this, WakeSenseAccessibilityService::class.java).apply {
+            action = WakeSenseAccessibilityService.ACTION_LOCK_SCREEN
+        })
+    }
+
+    private fun startMonitoring() {
+        registerSensors()
+        if (wakeLock == null) {
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "WakeSense:ServiceWakeLock")
+        }
+        if (wakeLock?.isHeld == false) wakeLock?.acquire()
+    }
+
+    private fun stopMonitoring() {
+        sensorManager.unregisterListener(this)
+        wakeLock?.let { if (it.isHeld) it.release() }
+    }
+
+    private fun registerSensors() {
+        sensorManager.unregisterListener(this)
+        val delay = SensorManager.SENSOR_DELAY_FASTEST
+        sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sensorManager.registerListener(this, it, delay) }
+        sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)?.let { sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+        sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let { sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+    }
+
+    override fun onSharedPreferenceChanged(sp: SharedPreferences?, key: String?) {
+        when (key) {
+            PreferencesManager.KEY_ACCEL_SENSITIVITY -> gestureValidator.tapThreshold = prefs.accelSensitivity
+            "service_enabled" -> {
+                val enabled = prefs.isServiceEnabled()
+                if (enabled != isMonitoring) {
+                    isMonitoring = enabled
+                    if (enabled) startMonitoring() else stopMonitoring()
+                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
+                }
+            }
+        }
+    }
+
+    override fun onSensorChanged(event: SensorEvent) {
+        if (!isMonitoring) return
+        when (event.sensor.type) {
+            Sensor.TYPE_ACCELEROMETER -> gestureValidator.handleAccelerometer(event)
+            Sensor.TYPE_LIGHT -> gestureValidator.handleLightSensor(event)
+            Sensor.TYPE_GYROSCOPE -> gestureValidator.handleGyroscope(event)
+        }
+    }
+
+    override fun onAccuracyChanged(s: Sensor?, a: Int) {}
+
+    override fun onStartCommand(i: Intent?, f: Int, s: Int): Int {
+        val enabled = prefs.isServiceEnabled()
+        if (enabled != isMonitoring) {
+            isMonitoring = enabled
+            if (enabled) startMonitoring() else stopMonitoring()
+            notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
+        }
+        return START_STICKY
+    }
+
+    private fun setupNotification() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(CHANNEL_ID, "WakeSense Service", NotificationManager.IMPORTANCE_LOW)
+            notificationManager.createNotificationChannel(channel)
+        }
+        startForeground(NOTIF_ID, buildNotification(isMonitoring))
+    }
+
+    private fun buildNotification(active: Boolean): Notification {
+        val pendingIntent = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java),
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else PendingIntent.FLAG_UPDATE_CURRENT)
+
+        val views = RemoteViews(packageName, R.layout.notification_custom).apply {
+            setTextViewText(R.id.notif_content_text, getString(if (active) R.string.notif_active else R.string.notif_inactive))
+            setInt(R.id.notif_status_dot, "setBackgroundResource", if (active) R.drawable.notif_dot_active else android.R.drawable.presence_invisible)
+        }
+
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(views)
+            .setCustomBigContentView(views)
+            .setContentIntent(pendingIntent)
+            .setOngoing(true)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .build()
+    }
+
+    private fun wakeScreen() {
+        lastWakeRequestTime = System.currentTimeMillis()
+        try {
+            @Suppress("DEPRECATION")
+            powerManager.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "WakeSense:ManualWake")
+                .acquire(3000L)
+            startActivity(Intent(this, WakeActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
+            })
+        } catch (e: Exception) {}
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        prefs.unregisterListener(this)
+        stopMonitoring()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+}

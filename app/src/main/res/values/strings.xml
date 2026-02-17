@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">WakeSense</string>
+    <string name="app_tagline">Intelligence in every lift and tap</string>
+    <string name="master_switch">Master Switch</string>
+    <string name="master_switch_desc">Activate background engine</string>
+    <string name="gesture_sensitivity">Gesture Sensitivity</string>
+    <string name="sensor_analytics">Sensor Analytics</string>
+    <string name="request_accessibility">Request Accessibility</string>
+    <string name="disable_battery_optim">Disable Battery Restrictions</string>
+    <string name="grant_overlay">Grant Overlay Power</string>
+    <string name="made_by">Developed by Irgi F</string>
+    <string name="accessibility_description">Used to perform screen lock via double tap gesture.</string>
+    
+    <string name="settings_title">Sensitivity</string>
+    <string name="tap_threshold">Tap Threshold</string>
+    <string name="sensitivity_hint">Lower values increase sensitivity. Recommended: 0.6g - 1.2g</string>
+    
+    <string name="dashboard_title">Dashboard</string>
+    <string name="accel_ready">Accelerometer: Ready</string>
+    <string name="prox_ready">Proximity: Ready</string>
+    <string name="light_ready">Internal Light: Ready</string>
+    
+    <string name="notif_title">WakeSense Status</string>
+    <string name="notif_active">ACTIVE - Monitoring Sensors</string>
+    <string name="notif_inactive">INACTIVE - Standby Mode</string>
+</resources>
