@@ -18,7 +18,7 @@ WakeSense is a high-performance native Android application designed as a robust 
 - **Integrated Notifications**: Features a real-time status indicator in your notification panel.
 
 ## 📦 Installation
-1. Download the latest `WakeSense_v1.0_Final_CLEAN_Universal.apk`.
+1. Download the latest `WakeSense_v1.0_Final.apk`.
 2. Install it on your Android device.
 3. Open the app and grant the required permissions:
    - **Accessibility Service**: Required to lock the screen.
