@@ -9,32 +9,32 @@
 9        android:targetSdkVersion="35" />
 10
 11    <uses-permission android:name="android.permission.WAKE_LOCK" />
-11-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:4:5-68
-11-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:4:22-65
+11-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:4:5-68
+11-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:4:22-65
 12    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-12-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:5:5-77
-12-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:5:22-74
+12-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:5:5-77
+12-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:5:22-74
 13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-13-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:6:5-89
-13-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:6:22-86
+13-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:6:5-89
+13-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:6:22-86
 14    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-14-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:7:5-81
-14-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:7:22-78
+14-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:7:5-81
+14-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:7:22-78
 15    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-15-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:8:5-95
-15-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:8:22-92
+15-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:8:5-95
+15-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:8:22-92
 16    <uses-permission android:name="android.permission.VIBRATE" />
-16-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:9:5-66
-16-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:9:22-63
+16-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:9:5-66
+16-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:9:22-63
 17    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-17-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:10:5-78
-17-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:10:22-75
+17-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:10:5-78
+17-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:10:22-75
 18    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
-18-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:11:5-85
-18-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:11:22-82
+18-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:11:5-85
+18-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:11:22-82
 19    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-19-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:12:5-77
-19-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:12:22-74
+19-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:12:5-77
+19-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:12:22-74
 20
 21    <permission
 21-->[androidx.core:core:1.12.0] /home/irgi/.gradle/caches/9.0-milestone-1/transforms/2215acf0e9af6d41cf48ea5a89f58145/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
@@ -48,150 +48,150 @@
 25-->[androidx.core:core:1.12.0] /home/irgi/.gradle/caches/9.0-milestone-1/transforms/2215acf0e9af6d41cf48ea5a89f58145/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
 26
 27    <application
-27-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:14:5-89:19
+27-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:14:5-89:19
 28        android:name="com.example.wakesense.WakeSenseApplication"
-28-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:15:9-45
+28-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:15:9-45
 29        android:allowBackup="true"
-29-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:16:9-35
+29-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:16:9-35
 30        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 30-->[androidx.core:core:1.12.0] /home/irgi/.gradle/caches/9.0-milestone-1/transforms/2215acf0e9af6d41cf48ea5a89f58145/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 31        android:debuggable="true"
 32        android:directBootAware="true"
-32-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:22:9-39
+32-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:22:9-39
 33        android:extractNativeLibs="true"
 34        android:icon="@mipmap/ic_launcher"
-34-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:17:9-43
+34-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:17:9-43
 35        android:label="@string/app_name"
-35-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:18:9-41
+35-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:18:9-41
 36        android:roundIcon="@mipmap/ic_launcher_round"
-36-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:19:9-54
+36-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:19:9-54
 37        android:supportsRtl="true"
-37-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:20:9-35
+37-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:20:9-35
 38        android:theme="@style/Theme.WakeSense" >
-38-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:21:9-47
+38-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:21:9-47
 39        <activity
-39-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:24:9-31:20
+39-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:24:9-31:20
 40            android:name="com.example.wakesense.MainActivity"
-40-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:25:13-41
+40-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:25:13-41
 41            android:exported="true" >
-41-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:26:13-36
+41-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:26:13-36
 42            <intent-filter>
-42-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:27:13-30:29
+42-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:27:13-30:29
 43                <action android:name="android.intent.action.MAIN" />
-43-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:28:17-69
-43-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:28:25-66
+43-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:28:17-69
+43-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:28:25-66
 44
 45                <category android:name="android.intent.category.LAUNCHER" />
-45-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:29:17-77
-45-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:29:27-74
+45-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:29:17-77
+45-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:29:27-74
 46            </intent-filter>
 47        </activity>
 48        <activity android:name="com.example.wakesense.ui.SettingsActivity" />
-48-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:33:9-57
-48-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:33:19-54
+48-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:33:9-57
+48-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:33:19-54
 49        <activity android:name="com.example.wakesense.ui.SensorDashboardActivity" />
-49-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:34:9-64
-49-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:34:19-61
+49-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:34:9-64
+49-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:34:19-61
 50        <activity
-50-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:35:9-41:40
+50-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:35:9-41:40
 51            android:name="com.example.wakesense.ui.WakeActivity"
-51-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:36:13-44
+51-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:36:13-44
 52            android:excludeFromRecents="true"
-52-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:38:13-46
+52-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:38:13-46
 53            android:exported="false"
-53-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:41:13-37
+53-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:41:13-37
 54            android:launchMode="singleInstance"
-54-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:40:13-48
+54-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:40:13-48
 55            android:taskAffinity=""
-55-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:39:13-36
+55-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:39:13-36
 56            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-56-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:37:13-72
+56-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:37:13-72
 57
 58        <service
-58-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:43:9-51:19
+58-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:43:9-51:19
 59            android:name="com.example.wakesense.service.WakeSenseService"
-59-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:44:13-53
+59-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:44:13-53
 60            android:directBootAware="true"
-60-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:48:13-43
+60-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:48:13-43
 61            android:enabled="true"
-61-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:45:13-35
+61-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:45:13-35
 62            android:exported="false"
-62-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:46:13-37
+62-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:46:13-37
 63            android:foregroundServiceType="specialUse" >
-63-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:47:13-55
+63-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:47:13-55
 64            <property
-64-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:49:13-50:107
+64-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:49:13-50:107
 65                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_TYPE"
-65-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:49:23-79
+65-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:49:23-79
 66                android:value="Monitoring sensors to wake the screen when hardware buttons are broken." />
-66-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:50:17-104
+66-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:50:17-104
 67        </service>
 68        <service
-68-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:53:9-65:19
+68-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:53:9-65:19
 69            android:name="com.example.wakesense.service.WakeSenseAccessibilityService"
-69-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:54:13-66
+69-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:54:13-66
 70            android:directBootAware="true"
-70-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:58:13-43
+70-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:58:13-43
 71            android:exported="true"
-71-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:57:13-36
+71-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:57:13-36
 72            android:label="WakeSense Screen Lock"
-72-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:56:13-50
+72-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:56:13-50
 73            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
-73-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:55:13-79
+73-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:55:13-79
 74            <intent-filter>
-74-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:59:13-61:29
+74-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:59:13-61:29
 75                <action android:name="android.accessibilityservice.AccessibilityService" />
-75-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:60:17-92
-75-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:60:25-89
+75-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:60:17-92
+75-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:60:25-89
 76            </intent-filter>
 77
 78            <meta-data
-78-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:62:13-64:72
+78-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:62:13-64:72
 79                android:name="android.accessibilityservice"
-79-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:63:17-60
+79-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:63:17-60
 80                android:resource="@xml/accessibility_service_config" />
-80-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:64:17-69
+80-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:64:17-69
 81        </service>
 82
 83        <receiver
-83-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:67:9-75:20
+83-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:67:9-75:20
 84            android:name="com.example.wakesense.receiver.UsbConnectionReceiver"
-84-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:68:13-59
+84-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:68:13-59
 85            android:enabled="true"
-85-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:69:13-35
+85-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:69:13-35
 86            android:exported="true" >
-86-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:70:13-36
+86-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:70:13-36
 87            <intent-filter>
-87-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:71:13-74:29
+87-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:71:13-74:29
 88                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
-88-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:72:17-87
-88-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:72:25-84
+88-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:72:17-87
+88-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:72:25-84
 89                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
-89-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:73:17-90
-89-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:73:25-87
+89-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:73:17-90
+89-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:73:25-87
 90            </intent-filter>
 91        </receiver>
 92        <receiver
-92-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:77:9-87:20
+92-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:77:9-87:20
 93            android:name="com.example.wakesense.receiver.BootCompletedReceiver"
-93-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:78:13-59
+93-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:78:13-59
 94            android:directBootAware="true"
-94-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:81:13-43
+94-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:81:13-43
 95            android:enabled="true"
-95-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:79:13-35
+95-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:79:13-35
 96            android:exported="true" >
-96-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:80:13-36
+96-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:80:13-36
 97            <intent-filter>
-97-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:82:13-86:29
+97-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:82:13-86:29
 98                <action android:name="android.intent.action.BOOT_COMPLETED" />
-98-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:83:17-79
-98-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:83:25-76
+98-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:83:17-79
+98-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:83:25-76
 99                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
-99-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:84:17-86
-99-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:84:25-83
+99-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:84:17-86
+99-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:84:25-83
 100                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-100-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:85:17-84
-100-->/home/irgi/WakeSanse/app/src/main/AndroidManifest.xml:85:25-81
+100-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:85:17-84
+100-->/media/irgi/Backup/IRGI/Nyoba Nyoba Bikin Aplikasi_Web/WakeSanse/app/src/main/AndroidManifest.xml:85:25-81
 101            </intent-filter>
 102        </receiver>
 103

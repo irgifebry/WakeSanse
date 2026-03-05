@@ -3,6 +3,7 @@ package com.example.wakesense.service
 import android.app.*
 import android.content.*
 import android.hardware.*
+import android.media.AudioManager
 import android.os.*
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
@@ -21,11 +22,16 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
     private var wakeLock: PowerManager.WakeLock? = null
     
     private var isMonitoring = false
+    private var isPaused = false
+    private var isCharging = false
     private var lastWakeRequestTime = 0L
 
     companion object {
         const val CHANNEL_ID = "WakeSenseChannel"
         const val NOTIF_ID = 1001
+        const val ACTION_PAUSE = "com.example.wakesense.service.PAUSE"
+        const val ACTION_RESUME = "com.example.wakesense.service.RESUME"
+        const val ACTION_CHARGING_STATE_CHANGED = "com.example.wakesense.ACTION_CHARGING_STATE_CHANGED"
     }
 
     override fun onCreate() {
@@ -50,14 +56,26 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
         val now = System.currentTimeMillis()
         
         when (trigger) {
-            "LIFT_TO_WAKE", "SUDDEN_MOVE_WAKE", "FLIP_GESTURE" -> if (!isScreenOn) wakeScreen()
+            "LIFT_TO_WAKE", "SUDDEN_MOVE_WAKE", "FLIP_GESTURE" -> if (!isScreenOn) {
+                performHapticFeedback()
+                wakeScreen()
+            }
             "DOUBLE_TAP" -> {
+                performHapticFeedback()
                 if (isScreenOn) {
-                    if (now - lastWakeRequestTime > 2000) lockScreen()
+                    if (now - lastWakeRequestTime > 2000 && !isMediaPlaying()) lockScreen()
                 } else wakeScreen()
             }
-            "ZONE_OFF_TRIGGER" -> if (isScreenOn && now - lastWakeRequestTime > 3000) lockScreen()
+            "ZONE_OFF_TRIGGER" -> if (isScreenOn && now - lastWakeRequestTime > 3000 && !isMediaPlaying()) {
+                performHapticFeedback()
+                lockScreen()
+            }
         }
+    }
+
+    private fun isMediaPlaying(): Boolean {
+        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        return am.isMusicActive
     }
 
     private fun lockScreen() {
@@ -89,13 +107,16 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
 
     override fun onSharedPreferenceChanged(sp: SharedPreferences?, key: String?) {
         when (key) {
-            PreferencesManager.KEY_ACCEL_SENSITIVITY -> gestureValidator.tapThreshold = prefs.accelSensitivity
+            PreferencesManager.KEY_ACCEL_SENSITIVITY -> {
+                val base = prefs.accelSensitivity
+                gestureValidator.tapThreshold = if (isCharging) base * 0.85f else base
+            }
             "service_enabled" -> {
                 val enabled = prefs.isServiceEnabled()
                 if (enabled != isMonitoring) {
                     isMonitoring = enabled
-                    if (enabled) startMonitoring() else stopMonitoring()
-                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
+                    if (isMonitoring && !isPaused) startMonitoring() else stopMonitoring()
+                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring && !isPaused))
                 }
             }
         }
@@ -112,12 +133,31 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
 
     override fun onAccuracyChanged(s: Sensor?, a: Int) {}
 
-    override fun onStartCommand(i: Intent?, f: Int, s: Int): Int {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent != null) {
+            when (intent.action) {
+                ACTION_PAUSE -> {
+                    isPaused = true
+                    stopMonitoring()
+                    notificationManager.notify(NOTIF_ID, buildNotification(false))
+                }
+                ACTION_RESUME -> {
+                    isPaused = false
+                    if (isMonitoring) startMonitoring()
+                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
+                }
+                ACTION_CHARGING_STATE_CHANGED -> {
+                    isCharging = intent.getBooleanExtra("is_charging", false)
+                    val baseSensitivity = prefs.accelSensitivity
+                    gestureValidator.tapThreshold = if (isCharging) baseSensitivity * 0.85f else baseSensitivity
+                }
+            }
+        }
         val enabled = prefs.isServiceEnabled()
         if (enabled != isMonitoring) {
             isMonitoring = enabled
-            if (enabled) startMonitoring() else stopMonitoring()
-            notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
+            if (isMonitoring && !isPaused) startMonitoring() else stopMonitoring()
+            notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring && !isPaused))
         }
         return START_STICKY
     }
@@ -149,6 +189,23 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .build()
+    }
+
+    private fun performHapticFeedback() {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+            vibratorManager.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            getSystemService(VIBRATOR_SERVICE) as Vibrator
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(VibrationEffect.createOneShot(45, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            @Suppress("DEPRECATION")
+            vibrator.vibrate(45)
+        }
     }
 
     private fun wakeScreen() {

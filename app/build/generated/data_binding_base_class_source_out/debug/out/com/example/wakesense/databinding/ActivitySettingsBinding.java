@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.example.wakesense.R;
+import com.google.android.material.textfield.TextInputEditText;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -26,11 +27,15 @@ public final class ActivitySettingsBinding implements ViewBinding {
   @NonNull
   public final TextView accelValueText;
 
+  @NonNull
+  public final TextInputEditText editWhitelist;
+
   private ActivitySettingsBinding(@NonNull LinearLayout rootView, @NonNull SeekBar accelSeekBar,
-      @NonNull TextView accelValueText) {
+      @NonNull TextView accelValueText, @NonNull TextInputEditText editWhitelist) {
     this.rootView = rootView;
     this.accelSeekBar = accelSeekBar;
     this.accelValueText = accelValueText;
+    this.editWhitelist = editWhitelist;
   }
 
   @Override
@@ -72,7 +77,14 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivitySettingsBinding((LinearLayout) rootView, accelSeekBar, accelValueText);
+      id = R.id.edit_whitelist;
+      TextInputEditText editWhitelist = ViewBindings.findChildViewById(rootView, id);
+      if (editWhitelist == null) {
+        break missingId;
+      }
+
+      return new ActivitySettingsBinding((LinearLayout) rootView, accelSeekBar, accelValueText,
+          editWhitelist);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

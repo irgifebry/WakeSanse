@@ -8,6 +8,7 @@ public class PreferencesManager {
     private static final String PREF_NAME = "WakeSensePrefs";
     private static final String KEY_SERVICE_ENABLED = "service_enabled";
     public static final String KEY_ACCEL_SENSITIVITY = "accel_sensitivity";
+    public static final String KEY_WHITELIST_PACKAGES = "whitelist_packages";
 
     private final SharedPreferences sp;
 
@@ -33,6 +34,14 @@ public class PreferencesManager {
 
     public void setAccelSensitivity(float s) {
         sp.edit().putFloat(KEY_ACCEL_SENSITIVITY, s).apply();
+    }
+
+    public String getWhitelistPackages() {
+        return sp.getString(KEY_WHITELIST_PACKAGES, "");
+    }
+
+    public void setWhitelistPackages(String packages) {
+        sp.edit().putString(KEY_WHITELIST_PACKAGES, packages).apply();
     }
 
     public void registerListener(SharedPreferences.OnSharedPreferenceChangeListener l) {

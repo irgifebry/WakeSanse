@@ -27,14 +27,39 @@
         app:strokeColor="#2D3139"
         android:layout_marginBottom="16dp">
 
-        <TextView
-            android:id="@+id/dashboard_accel"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/accel_ready"
-            android:textColor="@color/text_main"
-            android:padding="20dp"
-            android:textSize="15sp"/>
+            android:orientation="vertical"
+            android:padding="20dp">
+            
+            <TextView
+                android:id="@+id/dashboard_accel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/accel_ready"
+                android:textColor="@color/text_main"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:id="@+id/dashboard_sensitivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Threshold: 0.85g"
+                android:textColor="@color/accent_blue"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp"/>
+
+            <ProgressBar
+                android:id="@+id/accel_meter"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@android:drawable/progress_horizontal"/>
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView

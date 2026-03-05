@@ -34,12 +34,25 @@ public class SettingsActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onStartTrackingTouch(SeekBar sb) {
+            public void onStartTrackingTouch(SeekBar sb) {}
+
+            @Override
+            public void onStopTrackingTouch(SeekBar sb) {}
+        });
+
+        android.widget.EditText whitelistEdit = findViewById(R.id.edit_whitelist);
+        whitelistEdit.setText(prefs.getWhitelistPackages());
+        whitelistEdit.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                prefs.setWhitelistPackages(s.toString());
             }
 
             @Override
-            public void onStopTrackingTouch(SeekBar sb) {
-            }
+            public void afterTextChanged(android.text.Editable s) {}
         });
     }
 }

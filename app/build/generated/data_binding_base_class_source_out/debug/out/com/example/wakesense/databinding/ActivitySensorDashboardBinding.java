@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +21,9 @@ public final class ActivitySensorDashboardBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final ProgressBar accelMeter;
+
+  @NonNull
   public final TextView dashboardAccel;
 
   @NonNull
@@ -28,13 +32,19 @@ public final class ActivitySensorDashboardBinding implements ViewBinding {
   @NonNull
   public final TextView dashboardProx;
 
+  @NonNull
+  public final TextView dashboardSensitivity;
+
   private ActivitySensorDashboardBinding(@NonNull LinearLayout rootView,
-      @NonNull TextView dashboardAccel, @NonNull TextView dashboardLight,
-      @NonNull TextView dashboardProx) {
+      @NonNull ProgressBar accelMeter, @NonNull TextView dashboardAccel,
+      @NonNull TextView dashboardLight, @NonNull TextView dashboardProx,
+      @NonNull TextView dashboardSensitivity) {
     this.rootView = rootView;
+    this.accelMeter = accelMeter;
     this.dashboardAccel = dashboardAccel;
     this.dashboardLight = dashboardLight;
     this.dashboardProx = dashboardProx;
+    this.dashboardSensitivity = dashboardSensitivity;
   }
 
   @Override
@@ -64,6 +74,12 @@ public final class ActivitySensorDashboardBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.accel_meter;
+      ProgressBar accelMeter = ViewBindings.findChildViewById(rootView, id);
+      if (accelMeter == null) {
+        break missingId;
+      }
+
       id = R.id.dashboard_accel;
       TextView dashboardAccel = ViewBindings.findChildViewById(rootView, id);
       if (dashboardAccel == null) {
@@ -82,8 +98,14 @@ public final class ActivitySensorDashboardBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivitySensorDashboardBinding((LinearLayout) rootView, dashboardAccel,
-          dashboardLight, dashboardProx);
+      id = R.id.dashboard_sensitivity;
+      TextView dashboardSensitivity = ViewBindings.findChildViewById(rootView, id);
+      if (dashboardSensitivity == null) {
+        break missingId;
+      }
+
+      return new ActivitySensorDashboardBinding((LinearLayout) rootView, accelMeter, dashboardAccel,
+          dashboardLight, dashboardProx, dashboardSensitivity);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

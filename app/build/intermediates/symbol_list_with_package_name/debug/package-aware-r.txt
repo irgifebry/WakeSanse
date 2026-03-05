@@ -1417,6 +1417,7 @@ color abc_tint_edittext
 color abc_tint_seek_thumb
 color abc_tint_spinner
 color abc_tint_switch_track
+color accent_blue
 color accent_indigo
 color accent_material_dark
 color accent_material_light
@@ -3181,6 +3182,7 @@ id SHOW_PROGRESS
 id SYM
 id TOP_END
 id TOP_START
+id accel_meter
 id accel_seek_bar
 id accel_value_text
 id accelerate
@@ -3315,6 +3317,7 @@ id cut
 id dashboard_accel
 id dashboard_light
 id dashboard_prox
+id dashboard_sensitivity
 id date_picker_actions
 id decelerate
 id decelerateAndComplete
@@ -3351,6 +3354,7 @@ id east
 id edge
 id edit_query
 id edit_text_id
+id edit_whitelist
 id elastic
 id embed
 id end

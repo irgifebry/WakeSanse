@@ -1,5 +1,6 @@
 R_DEF: Internal format may change without notice
 local
+color accent_blue
 color accent_indigo
 color bg_dark
 color danger
@@ -12,6 +13,7 @@ drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable notif_dot_active
 drawable notif_icon_bg
+id accel_meter
 id accel_seek_bar
 id accel_value_text
 id btn_accessibility
@@ -22,6 +24,8 @@ id btn_settings
 id dashboard_accel
 id dashboard_light
 id dashboard_prox
+id dashboard_sensitivity
+id edit_whitelist
 id notif_content_text
 id notif_icon
 id notif_status_dot
