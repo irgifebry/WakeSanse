@@ -1,8 +1,8 @@
 # Final Handover & Project Summary
 
-The **WakeSense v2.0** project has reached its final completion stage. This document serves as a formal declaration of the completeness of all components and features built.
+The **WakeSense v1.0** project has reached its final completion stage. This document serves as a formal declaration of the completeness of all components and features built.
 
-## What Changed in v2.0 (Banking Safe Edition)
+## What Changed in v1.0 (Banking Safe Edition)
 
 ### Removed
 - **Accessibility Service**: Completely removed from the application. This was the root cause of m-banking apps (SeaBank, BCA, Mandiri, etc.) flagging WakeSense as a "Risky App".
@@ -35,4 +35,4 @@ The **WakeSense v2.0** project has reached its final completion stage. This docu
 The application is in a highly stable condition, fully compatible with all m-banking applications, and ready to be distributed to end-users as a reliable solution for broken hardware buttons.
 
 ---
-**WakeSense v2.0 — Intelligence in every lift and tap.**
+**WakeSense v1.0 — Intelligence in every lift and tap.**

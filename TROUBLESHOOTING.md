@@ -36,7 +36,7 @@
   - Ensure no other apps are waking WakeSense unnecessarily.
 
 ### 7. M-banking app shows "Risky App Detected"
-- **Status**: This issue has been **permanently fixed** in v2.0.
+- **Status**: This issue has been **permanently fixed** in v1.0.
 - **How**: WakeSense no longer uses Accessibility Service or any other permission that banking apps flag as risky.
 - **If still occurring**: Make sure you are using the latest version of WakeSense. Uninstall the old version completely and install the new APK.
 
