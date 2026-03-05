@@ -21,9 +21,6 @@ public final class ActivityMainBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
-  public final MaterialButton btnAccessibility;
-
-  @NonNull
   public final MaterialButton btnBatteryOptimization;
 
   @NonNull
@@ -39,11 +36,10 @@ public final class ActivityMainBinding implements ViewBinding {
   public final SwitchMaterial switchService;
 
   private ActivityMainBinding(@NonNull LinearLayout rootView,
-      @NonNull MaterialButton btnAccessibility, @NonNull MaterialButton btnBatteryOptimization,
-      @NonNull MaterialButton btnDashboard, @NonNull MaterialButton btnOverlayPermission,
-      @NonNull MaterialButton btnSettings, @NonNull SwitchMaterial switchService) {
+      @NonNull MaterialButton btnBatteryOptimization, @NonNull MaterialButton btnDashboard,
+      @NonNull MaterialButton btnOverlayPermission, @NonNull MaterialButton btnSettings,
+      @NonNull SwitchMaterial switchService) {
     this.rootView = rootView;
-    this.btnAccessibility = btnAccessibility;
     this.btnBatteryOptimization = btnBatteryOptimization;
     this.btnDashboard = btnDashboard;
     this.btnOverlayPermission = btnOverlayPermission;
@@ -78,12 +74,6 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.btn_accessibility;
-      MaterialButton btnAccessibility = ViewBindings.findChildViewById(rootView, id);
-      if (btnAccessibility == null) {
-        break missingId;
-      }
-
       id = R.id.btn_battery_optimization;
       MaterialButton btnBatteryOptimization = ViewBindings.findChildViewById(rootView, id);
       if (btnBatteryOptimization == null) {
@@ -114,8 +104,8 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityMainBinding((LinearLayout) rootView, btnAccessibility,
-          btnBatteryOptimization, btnDashboard, btnOverlayPermission, btnSettings, switchService);
+      return new ActivityMainBinding((LinearLayout) rootView, btnBatteryOptimization, btnDashboard,
+          btnOverlayPermission, btnSettings, switchService);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

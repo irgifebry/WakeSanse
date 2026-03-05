@@ -100,15 +100,7 @@
         app:icon="@android:drawable/ic_menu_compass"
         app:iconGravity="textStart"/>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_accessibility"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/request_accessibility"
-        app:backgroundTint="@color/accent_indigo"
-        android:textColor="@color/text_main"
-        android:visibility="gone"
-        android:layout_marginBottom="8dp"/>
+
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_battery_optimization"

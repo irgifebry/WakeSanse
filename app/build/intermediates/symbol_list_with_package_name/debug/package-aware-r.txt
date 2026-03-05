@@ -3270,7 +3270,6 @@ id bounce
 id bounceBoth
 id bounceEnd
 id bounceStart
-id btn_accessibility
 id btn_battery_optimization
 id btn_dashboard
 id btn_overlay_permission
@@ -3354,7 +3353,6 @@ id east
 id edge
 id edit_query
 id edit_text_id
-id edit_whitelist
 id elastic
 id embed
 id end
@@ -3943,7 +3941,6 @@ string abc_shareactionprovider_share_with
 string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
 string accel_ready
-string accessibility_description
 string androidx_startup
 string app_name
 string app_tagline
@@ -4094,7 +4091,6 @@ string path_password_eye_mask_visible
 string path_password_strike_through
 string preference_copied
 string prox_ready
-string request_accessibility
 string search_menu_title
 string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description
@@ -5431,4 +5427,3 @@ styleable ViewPager2 android_orientation
 styleable ViewStubCompat android_id android_layout android_inflatedId
 styleable ViewTransition android_id SharedValue SharedValueId clearsTag duration ifTagNotSet ifTagSet motionInterpolator motionTarget onStateTransition pathMotionArc setsTag transitionDisable upDuration viewTransitionMode
 styleable include constraintSet
-xml accessibility_service_config

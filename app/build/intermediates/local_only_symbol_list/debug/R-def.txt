@@ -16,7 +16,6 @@ drawable notif_icon_bg
 id accel_meter
 id accel_seek_bar
 id accel_value_text
-id btn_accessibility
 id btn_battery_optimization
 id btn_dashboard
 id btn_overlay_permission
@@ -25,7 +24,6 @@ id dashboard_accel
 id dashboard_light
 id dashboard_prox
 id dashboard_sensitivity
-id edit_whitelist
 id notif_content_text
 id notif_icon
 id notif_status_dot
@@ -38,7 +36,6 @@ layout notification_custom
 mipmap ic_launcher
 mipmap ic_launcher_round
 string accel_ready
-string accessibility_description
 string app_name
 string app_tagline
 string dashboard_title
@@ -53,10 +50,8 @@ string notif_active
 string notif_inactive
 string notif_title
 string prox_ready
-string request_accessibility
 string sensitivity_hint
 string sensor_analytics
 string settings_title
 string tap_threshold
 style Theme.WakeSense
-xml accessibility_service_config

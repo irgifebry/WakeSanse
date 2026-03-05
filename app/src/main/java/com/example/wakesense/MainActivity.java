@@ -7,7 +7,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,7 +16,6 @@ import com.example.wakesense.service.WakeSenseService;
 import com.example.wakesense.util.PreferencesManager;
 import com.example.wakesense.ui.SettingsActivity;
 import com.example.wakesense.ui.SensorDashboardActivity;
-import com.example.wakesense.service.WakeSenseAccessibilityService;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 public class MainActivity extends AppCompatActivity {
@@ -62,10 +60,6 @@ public class MainActivity extends AppCompatActivity {
     private void refreshPermissions() {
         checkPermission(R.id.btn_battery_optimization, isIgnoringBattery());
         checkPermission(R.id.btn_overlay_permission, hasOverlayPermission());
-        // Accessibility no longer needed — wake features work without it
-        Button accessBtn = findViewById(R.id.btn_accessibility);
-        if (accessBtn != null)
-            accessBtn.setVisibility(View.GONE);
         requestNotifPermission();
     }
 
@@ -81,8 +75,6 @@ public class MainActivity extends AppCompatActivity {
                 } else if (btnId == R.id.btn_overlay_permission) {
                     intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
                     intent.setData(android.net.Uri.parse("package:" + getPackageName()));
-                } else if (btnId == R.id.btn_accessibility) {
-                    intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
                 }
                 if (intent != null)
                     startActivity(intent);
@@ -101,21 +93,6 @@ public class MainActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
             return true;
         return Settings.canDrawOverlays(this);
-    }
-
-    private boolean isAccessibilityEnabled() {
-        String service = getPackageName() + "/" + WakeSenseAccessibilityService.class.getCanonicalName();
-        String setting = Settings.Secure.getString(getContentResolver(),
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        if (setting == null)
-            return false;
-        TextUtils.SimpleStringSplitter splitter = new TextUtils.SimpleStringSplitter(':');
-        splitter.setString(setting);
-        while (splitter.hasNext()) {
-            if (splitter.next().equalsIgnoreCase(service))
-                return true;
-        }
-        return false;
     }
 
     private void requestNotifPermission() {

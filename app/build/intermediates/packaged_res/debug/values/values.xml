@@ -10,7 +10,6 @@
     <color name="text_main">#FFFFFF</color>
     <color name="text_muted">#A0AEC0</color>
     <string name="accel_ready">Accelerometer: Ready</string>
-    <string name="accessibility_description">Used to perform screen lock via double tap gesture.</string>
     <string name="app_name">WakeSense</string>
     <string name="app_tagline">Intelligence in every lift and tap</string>
     <string name="dashboard_title">Dashboard</string>
@@ -25,7 +24,6 @@
     <string name="notif_inactive">INACTIVE - Standby Mode</string>
     <string name="notif_title">WakeSense Status</string>
     <string name="prox_ready">Proximity: Ready</string>
-    <string name="request_accessibility">Request Accessibility</string>
     <string name="sensitivity_hint">Lower values increase sensitivity. Recommended: 0.6g - 1.2g</string>
     <string name="sensor_analytics">Sensor Analytics</string>
     <string name="settings_title">Sensitivity</string>

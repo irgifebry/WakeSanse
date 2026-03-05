@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accel_ready">Akselerometer: Siap</string>
-    <string name="accessibility_description">Digunakan untuk melakukan kunci layar melalui gerakan ketuk dua kali.</string>
     <string name="app_name">WakeSense</string>
     <string name="app_tagline">Kecerdasan di setiap angkatan dan ketukan</string>
     <string name="dashboard_title">Dasbor</string>
@@ -16,7 +15,6 @@
     <string name="notif_inactive">TIDAK AKTIF - Mode Siaga</string>
     <string name="notif_title">Status WakeSense</string>
     <string name="prox_ready">Proksimitas: Siap</string>
-    <string name="request_accessibility">Minta Aksesibilitas</string>
     <string name="sensitivity_hint">Nilai lebih rendah meningkatkan sensitivitas. Rekomendasi: 0.6g - 1.2g</string>
     <string name="sensor_analytics">Analisis Sensor</string>
     <string name="settings_title">Sensitivitas</string>

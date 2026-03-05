@@ -5,11 +5,11 @@
     <string name="master_switch_desc">Aktifkan mesin latar belakang</string>
     <string name="gesture_sensitivity">Sensitivitas Gestur</string>
     <string name="sensor_analytics">Analisis Sensor</string>
-    <string name="request_accessibility">Minta Aksesibilitas</string>
+
     <string name="disable_battery_optim">Matikan Pembatasan Baterai</string>
     <string name="grant_overlay">Berikan Izin Hamparan</string>
     <string name="made_by">Developed by Irgi F</string>
-    <string name="accessibility_description">Digunakan untuk melakukan kunci layar melalui gerakan ketuk dua kali.</string>
+
     
     <string name="settings_title">Sensitivitas</string>
     <string name="tap_threshold">Ambang Batas Ketukan</string>

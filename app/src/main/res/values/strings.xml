@@ -5,11 +5,11 @@
     <string name="master_switch_desc">Activate background engine</string>
     <string name="gesture_sensitivity">Gesture Sensitivity</string>
     <string name="sensor_analytics">Sensor Analytics</string>
-    <string name="request_accessibility">Request Accessibility</string>
+
     <string name="disable_battery_optim">Disable Battery Restrictions</string>
     <string name="grant_overlay">Grant Overlay Power</string>
     <string name="made_by">Developed by Irgi F</string>
-    <string name="accessibility_description">Used to perform screen lock via double tap gesture.</string>
+
     
     <string name="settings_title">Sensitivity</string>
     <string name="tap_threshold">Tap Threshold</string>
