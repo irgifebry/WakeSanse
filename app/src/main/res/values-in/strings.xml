@@ -23,4 +23,10 @@
     <string name="notif_title">Status WakeSense</string>
     <string name="notif_active">AKTIF - Memantau Sensor</string>
     <string name="notif_inactive">TIDAK AKTIF - Mode Siaga</string>
+    
+    <string name="accel_unit">g</string>
+    <string name="sensitivity_label">Sensitivitas Sistem: %1$.2fg</string>
+    <string name="accel_dashboard_format">"Akselerometer:\nX: %1$.2f\nY: %2$.2f\nZ: %3$.2f"</string>
+    <string name="light_dashboard_format">"Sensor Cahaya:\n%1$.2f Lux"</string>
+    <string name="notif_channel_name">Layanan WakeSense</string>
 </resources>

@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="accel_dashboard_format">"Akselerometer:\nX: %1$.2f\nY: %2$.2f\nZ: %3$.2f"</string>
     <string name="accel_ready">Akselerometer: Siap</string>
+    <string name="accel_unit">g</string>
     <string name="app_name">WakeSense</string>
     <string name="app_tagline">Kecerdasan di setiap angkatan dan ketukan</string>
     <string name="dashboard_title">Dasbor</string>
     <string name="disable_battery_optim">Matikan Pembatasan Baterai</string>
     <string name="gesture_sensitivity">Sensitivitas Gestur</string>
     <string name="grant_overlay">Berikan Izin Hamparan</string>
+    <string name="light_dashboard_format">"Sensor Cahaya:\n%1$.2f Lux"</string>
     <string name="light_ready">Cahaya Internal: Siap</string>
     <string name="made_by">Developed by Irgi F</string>
     <string name="master_switch">Saklar Utama</string>
     <string name="master_switch_desc">Aktifkan mesin latar belakang</string>
     <string name="notif_active">AKTIF - Memantau Sensor</string>
+    <string name="notif_channel_name">Layanan WakeSense</string>
     <string name="notif_inactive">TIDAK AKTIF - Mode Siaga</string>
     <string name="notif_title">Status WakeSense</string>
     <string name="prox_ready">Proksimitas: Siap</string>
     <string name="sensitivity_hint">Nilai lebih rendah meningkatkan sensitivitas. Rekomendasi: 0.6g - 1.2g</string>
+    <string name="sensitivity_label">Sensitivitas Sistem: %1$.2fg</string>
     <string name="sensor_analytics">Analisis Sensor</string>
     <string name="settings_title">Sensitivitas</string>
     <string name="tap_threshold">Ambang Batas Ketukan</string>

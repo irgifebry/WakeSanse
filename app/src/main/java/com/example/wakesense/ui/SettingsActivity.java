@@ -22,14 +22,14 @@ public class SettingsActivity extends AppCompatActivity {
         SeekBar bar = findViewById(R.id.accel_seek_bar);
 
         float cur = prefs.getAccelSensitivity();
-        valueText.setText(String.format(Locale.US, "%.1f g", cur));
+        valueText.setText(String.format(Locale.US, "%.1f %s", cur, getString(R.string.accel_unit)));
         bar.setProgress((int) (cur * 10));
 
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar sb, int p, boolean f) {
                 float v = p / 10f;
-                valueText.setText(String.format(Locale.US, "%.1f g", v));
+                valueText.setText(String.format(Locale.US, "%.1f %s", v, getString(R.string.accel_unit)));
                 prefs.setAccelSensitivity(v);
             }
 

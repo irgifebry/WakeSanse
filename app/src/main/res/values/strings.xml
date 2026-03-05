@@ -23,4 +23,10 @@
     <string name="notif_title">WakeSense Status</string>
     <string name="notif_active">ACTIVE - Monitoring Sensors</string>
     <string name="notif_inactive">INACTIVE - Standby Mode</string>
+    
+    <string name="accel_unit">g</string>
+    <string name="sensitivity_label">System Sensitivity: %1$.2fg</string>
+    <string name="accel_dashboard_format">"Accelerometer:\nX: %1$.2f\nY: %2$.2f\nZ: %3$.2f"</string>
+    <string name="light_dashboard_format">"Light Sensor:\n%1$.2f Lux"</string>
+    <string name="notif_channel_name">WakeSense Service</string>
 </resources>

@@ -45,7 +45,6 @@
                 android:id="@+id/dashboard_sensitivity"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Threshold: 0.85g"
                 android:textColor="@color/accent_blue"
                 android:textSize="12sp"
                 android:layout_marginTop="8dp"/>

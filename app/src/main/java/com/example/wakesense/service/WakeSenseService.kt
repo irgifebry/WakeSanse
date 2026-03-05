@@ -132,7 +132,8 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
 
     private fun setupNotification() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "WakeSense Service", NotificationManager.IMPORTANCE_LOW)
+            val channelName = getString(R.string.notif_channel_name)
+            val channel = NotificationChannel(CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_LOW)
             notificationManager.createNotificationChannel(channel)
         }
         startForeground(NOTIF_ID, buildNotification(isMonitoring))

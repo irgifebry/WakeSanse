@@ -3940,7 +3940,9 @@ string abc_searchview_description_voice
 string abc_shareactionprovider_share_with
 string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
+string accel_dashboard_format
 string accel_ready
+string accel_unit
 string androidx_startup
 string app_name
 string app_tagline
@@ -3976,6 +3978,7 @@ string grant_overlay
 string hide_bottom_view_on_scroll_behavior
 string icon_content_description
 string item_view_role_description
+string light_dashboard_format
 string light_ready
 string m3_exceed_max_badge_text_suffix
 string m3_ref_typeface_brand_medium
@@ -4082,6 +4085,7 @@ string mtrl_timepicker_cancel
 string mtrl_timepicker_confirm
 string not_set
 string notif_active
+string notif_channel_name
 string notif_inactive
 string notif_title
 string password_toggle_content_description
@@ -4096,6 +4100,7 @@ string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description
 string searchview_navigation_content_description
 string sensitivity_hint
+string sensitivity_label
 string sensor_analytics
 string settings_title
 string side_sheet_accessibility_pane_title

@@ -26,9 +26,9 @@ public class SensorDashboardActivity extends AppCompatActivity implements Sensor
         noiseMeter = findViewById(R.id.accel_meter);
         sm = (SensorManager) getSystemService(SENSOR_SERVICE);
         prefs = new com.example.wakesense.util.PreferencesManager(this);
-        
+
         if (prefs != null) {
-            sensitivityText.setText(String.format(Locale.US, "System Sensitivity: %.2fg", prefs.getAccelSensitivity()));
+            sensitivityText.setText(getString(R.string.sensitivity_label, prefs.getAccelSensitivity()));
         }
     }
 
@@ -51,10 +51,10 @@ public class SensorDashboardActivity extends AppCompatActivity implements Sensor
             float x = e.values[0];
             float y = e.values[1];
             float z = e.values[2];
-            accelText.setText(String.format(Locale.US, "Accelerometer:\nX: %.2f\nY: %.2f\nZ: %.2f", x, y, z));
-            
-            float mag = (float) Math.abs(Math.sqrt(x*x + y*y + z*z) - SensorManager.GRAVITY_EARTH);
-            int progress = (int) (mag * 25); // Scale it for visibility 
+            accelText.setText(getString(R.string.accel_dashboard_format, x, y, z));
+
+            float mag = (float) Math.abs(Math.sqrt(x * x + y * y + z * z) - SensorManager.GRAVITY_EARTH);
+            int progress = (int) (mag * 25); // Scale it for visibility
             if (noiseMeter != null) {
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
                     noiseMeter.setProgress(Math.min(100, progress), true);
@@ -63,7 +63,7 @@ public class SensorDashboardActivity extends AppCompatActivity implements Sensor
                 }
             }
         } else if (e.sensor.getType() == Sensor.TYPE_LIGHT) {
-            lightText.setText(String.format(Locale.US, "Light Sensor:\n%.2f Lux", e.values[0]));
+            lightText.setText(getString(R.string.light_dashboard_format, e.values[0]));
         }
     }
 

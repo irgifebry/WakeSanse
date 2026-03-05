@@ -20,10 +20,6 @@
         "source": "/home/irgi/.gradle/daemon/9.0-milestone-1/com.example.wakesense.app-main-43:/layout/activity_main.xml"
     },
     {
-        "merged": "com.example.wakesense.app-merged_res-41:/layout_activity_main.xml.flat",
-        "source": "com.example.wakesense.app-main-43:/layout/activity_main.xml"
-    },
-    {
         "merged": "/home/irgi/.gradle/daemon/9.0-milestone-1/com.example.wakesense.app-merged_res-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
         "source": "/home/irgi/.gradle/daemon/9.0-milestone-1/com.example.wakesense.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
     },
@@ -46,5 +42,9 @@
     {
         "merged": "/home/irgi/.gradle/daemon/9.0-milestone-1/com.example.wakesense.app-merged_res-41:/layout_activity_settings.xml.flat",
         "source": "/home/irgi/.gradle/daemon/9.0-milestone-1/com.example.wakesense.app-main-43:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.example.wakesense.app-merged_res-41:/layout_activity_sensor_dashboard.xml.flat",
+        "source": "com.example.wakesense.app-main-43:/layout/activity_sensor_dashboard.xml"
     }
 ]
