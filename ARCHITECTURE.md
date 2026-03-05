@@ -6,27 +6,51 @@ This document describes the internal workings of WakeSense, focusing on its sens
 
 ### 1. WakeSenseService (Foreground Service)
 The heart of the application. It maintains a constant presence to listen for sensor events.
-- **Persistence**: Marked as `START_STICKY` and runs as a `FOREGROUND_SERVICE` to avoid being killed by the OS.
-- **WakeLock**: Uses `PARTIAL_WAKE_LOCK` to keep the CPU alive just enough to process sensor data while the screen is off.
-- **Direct Boot**: Marked `directBootAware="true"` in the Manifest to start immediately after a cold boot.
+- **Type**: `START_STICKY` foreground service with `specialUse` type.
+- **Wake Lock**: Uses `PARTIAL_WAKE_LOCK` to keep the CPU active for sensor processing even when the screen is off.
+- **Direct Boot**: Marked as `directBootAware` to start before the first unlock.
 
-### 2. GestureValidator (The Logic Engine)
-A dedicated class that filters raw sensor data into meaningful gestures.
-- **Universal Calibration**: Uses a mathematically derived "Sweet Spot" algorithm.
-- **Double Tap Logic**: Implements a time-windowed debounce system (65ms - 850ms) to distinguish intentional taps from random movements.
-- **Orientation Zones**: Defines specific X/Y/Z gravitational ranges to detect if the phone is "Flat" or "In-Pocket" to avoid accidental triggers.
+### 2. GestureValidator (Sensor Logic Engine)
+A pure mathematical filtering layer that interprets raw sensor data:
+- **Lift-to-Wake**: Detects transition from "Sleep Phase" (flat/pocket) to "Viewing Phase" (tilted up) using accelerometer Z-axis.
+- **Double Tap**: Analyzes linear acceleration magnitude peaks within a time window (65ms - 850ms) against a configurable sensitivity threshold (default 0.85g).
+- **Flip Gesture**: Uses gyroscope to detect rapid Y-axis rotation.
+- **Environmental Context**: Light sensor detects darkness (pockets/bags) to disable gestures and save battery.
 
-### 3. WakeSenseAccessibilityService
-Required specifically for the **Lock Screen** functionality. It uses `performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)` which is the only reliable way to lock the screen on modern Android versions without Device Admin privileges.
+### 3. WakeActivity (Screen Wake Helper)
+A transparent, single-instance activity used to wake the screen on modern Android versions using `setShowWhenLocked` and `setTurnScreenOn`.
+
+### 4. Receivers
+- **BootCompletedReceiver**: Restarts the service after reboot (including Direct Boot / `LOCKED_BOOT_COMPLETED`).
+- **UsbConnectionReceiver**: Wakes the screen when a charger is connected and sends charging state to the service for adaptive sensitivity.
+
+## Permission Philosophy
+WakeSense is designed to be **banking-app safe**. It does NOT use:
+- ~~Accessibility Service~~ — Removed to avoid m-banking conflicts
+- ~~Device Admin~~ — Never used
+- ~~BIND_NOTIFICATION_LISTENER~~ — Never used
+
+Permissions used:
+| Permission | Purpose |
+|---|---|
+| `WAKE_LOCK` | Keep CPU active for sensor processing |
+| `FOREGROUND_SERVICE` | Required for persistent background service |
+| `SYSTEM_ALERT_WINDOW` | Required by WakeActivity to turn on screen |
+| `RECEIVE_BOOT_COMPLETED` | Auto-start after reboot |
+| `VIBRATE` | Haptic feedback on gesture detection |
+| `POST_NOTIFICATIONS` | Show service status notification |
+| `HIGH_SAMPLING_RATE_SENSORS` | Accurate accelerometer readings |
 
 ## Power Management
 To counteract Android's aggressive battery saving:
 - **Battery Optimization Bridge**: Redirects users to the specific system settings page to whitelist the app.
 - **Low-Impact Sensors**: Uses `SensorManager.SENSOR_DELAY_UI` for non-critical sensors (Light/Gyro) and reserves `SENSOR_DELAY_FASTEST` only for the Accelerometer during active monitoring.
+- **Sleep Area Detection**: Pauses heavy processing when the phone is stationary to minimize battery drain.
 
 ## Cross-Version Compatibility
 - **API 21 - 35 Support**: Uses conditional flag checks for `PendingIntent`, `NotificationChannel`, and `KeyguardManager`.
 - **Legacy Wake**: Uses deprecated `SCREEN_BRIGHT_WAKE_LOCK` for older devices (API < 27) and `WakeActivity` with `setShowWhenLocked` for newer devices.
+- **Vibrator API**: Supports both legacy `Vibrator` and modern `VibratorManager` (API 31+).
 
 ## Universal FAT Binary
 The build system is configured to bundle all native architectures:
