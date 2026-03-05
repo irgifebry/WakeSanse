@@ -22,15 +22,12 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
     private var wakeLock: PowerManager.WakeLock? = null
     
     private var isMonitoring = false
-    private var isPaused = false
     private var isCharging = false
     private var lastWakeRequestTime = 0L
 
     companion object {
         const val CHANNEL_ID = "WakeSenseChannel"
         const val NOTIF_ID = 1001
-        const val ACTION_PAUSE = "com.example.wakesense.service.PAUSE"
-        const val ACTION_RESUME = "com.example.wakesense.service.RESUME"
         const val ACTION_CHARGING_STATE_CHANGED = "com.example.wakesense.ACTION_CHARGING_STATE_CHANGED"
     }
 
@@ -79,9 +76,23 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
     }
 
     private fun lockScreen() {
-        startService(Intent(this, WakeSenseAccessibilityService::class.java).apply {
-            action = WakeSenseAccessibilityService.ACTION_LOCK_SCREEN
-        })
+        if (!isAccessibilityEnabled()) return
+        try {
+            startService(Intent(this, WakeSenseAccessibilityService::class.java).apply {
+                action = WakeSenseAccessibilityService.ACTION_LOCK_SCREEN
+            })
+        } catch (e: Exception) {
+            // Accessibility service was disabled (e.g. by disableSelf for banking)
+            // Silently skip — wake features continue working
+        }
+    }
+
+    private fun isAccessibilityEnabled(): Boolean {
+        val service = "$packageName/${WakeSenseAccessibilityService::class.java.canonicalName}"
+        val setting = android.provider.Settings.Secure.getString(
+            contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        return setting.contains(service, ignoreCase = true)
     }
 
     private fun startMonitoring() {
@@ -115,8 +126,8 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
                 val enabled = prefs.isServiceEnabled()
                 if (enabled != isMonitoring) {
                     isMonitoring = enabled
-                    if (isMonitoring && !isPaused) startMonitoring() else stopMonitoring()
-                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring && !isPaused))
+                    if (isMonitoring) startMonitoring() else stopMonitoring()
+                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
                 }
             }
         }
@@ -136,16 +147,6 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent != null) {
             when (intent.action) {
-                ACTION_PAUSE -> {
-                    isPaused = true
-                    stopMonitoring()
-                    notificationManager.notify(NOTIF_ID, buildNotification(false))
-                }
-                ACTION_RESUME -> {
-                    isPaused = false
-                    if (isMonitoring) startMonitoring()
-                    notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
-                }
                 ACTION_CHARGING_STATE_CHANGED -> {
                     isCharging = intent.getBooleanExtra("is_charging", false)
                     val baseSensitivity = prefs.accelSensitivity
@@ -156,8 +157,8 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
         val enabled = prefs.isServiceEnabled()
         if (enabled != isMonitoring) {
             isMonitoring = enabled
-            if (isMonitoring && !isPaused) startMonitoring() else stopMonitoring()
-            notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring && !isPaused))
+            if (isMonitoring) startMonitoring() else stopMonitoring()
+            notificationManager.notify(NOTIF_ID, buildNotification(isMonitoring))
         }
         return START_STICKY
     }
