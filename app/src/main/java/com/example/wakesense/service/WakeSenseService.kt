@@ -3,7 +3,6 @@ package com.example.wakesense.service
 import android.app.*
 import android.content.*
 import android.hardware.*
-import android.media.AudioManager
 import android.os.*
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
@@ -50,49 +49,17 @@ class WakeSenseService : Service(), SensorEventListener, SharedPreferences.OnSha
     private fun handleTrigger(trigger: String) {
         if (!isMonitoring) return
         val isScreenOn = powerManager.isInteractive
-        val now = System.currentTimeMillis()
         
         when (trigger) {
             "LIFT_TO_WAKE", "SUDDEN_MOVE_WAKE", "FLIP_GESTURE" -> if (!isScreenOn) {
                 performHapticFeedback()
                 wakeScreen()
             }
-            "DOUBLE_TAP" -> {
+            "DOUBLE_TAP" -> if (!isScreenOn) {
                 performHapticFeedback()
-                if (isScreenOn) {
-                    if (now - lastWakeRequestTime > 2000 && !isMediaPlaying()) lockScreen()
-                } else wakeScreen()
-            }
-            "ZONE_OFF_TRIGGER" -> if (isScreenOn && now - lastWakeRequestTime > 3000 && !isMediaPlaying()) {
-                performHapticFeedback()
-                lockScreen()
+                wakeScreen()
             }
         }
-    }
-
-    private fun isMediaPlaying(): Boolean {
-        val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        return am.isMusicActive
-    }
-
-    private fun lockScreen() {
-        if (!isAccessibilityEnabled()) return
-        try {
-            startService(Intent(this, WakeSenseAccessibilityService::class.java).apply {
-                action = WakeSenseAccessibilityService.ACTION_LOCK_SCREEN
-            })
-        } catch (e: Exception) {
-            // Accessibility service was disabled (e.g. by disableSelf for banking)
-            // Silently skip — wake features continue working
-        }
-    }
-
-    private fun isAccessibilityEnabled(): Boolean {
-        val service = "$packageName/${WakeSenseAccessibilityService::class.java.canonicalName}"
-        val setting = android.provider.Settings.Secure.getString(
-            contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
-        ) ?: return false
-        return setting.contains(service, ignoreCase = true)
     }
 
     private fun startMonitoring() {

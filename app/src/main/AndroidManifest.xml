@@ -50,19 +50,7 @@
                 android:value="Monitoring sensors to wake the screen when hardware buttons are broken." />
         </service>
 
-        <service
-            android:name=".service.WakeSenseAccessibilityService"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:label="WakeSense Screen Lock"
-            android:exported="true"
-            android:directBootAware="true">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
+
 
         <receiver
             android:name=".receiver.UsbConnectionReceiver"

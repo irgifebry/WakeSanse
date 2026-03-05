@@ -62,7 +62,10 @@ public class MainActivity extends AppCompatActivity {
     private void refreshPermissions() {
         checkPermission(R.id.btn_battery_optimization, isIgnoringBattery());
         checkPermission(R.id.btn_overlay_permission, hasOverlayPermission());
-        checkPermission(R.id.btn_accessibility, isAccessibilityEnabled());
+        // Accessibility no longer needed — wake features work without it
+        Button accessBtn = findViewById(R.id.btn_accessibility);
+        if (accessBtn != null)
+            accessBtn.setVisibility(View.GONE);
         requestNotifPermission();
     }
 
